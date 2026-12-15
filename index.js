@@ -60,7 +60,6 @@ async function main() {
 
     http
       .createServer((req, res) => {
-        if (req.method === "POST" && req.url === "/telegram") return handle(req, res)
         if (req.method === "GET" && req.url === "/") {
           res.writeHead(200, { "content-type": "text/plain" })
           return res.end(`@${me.username} is running`)
@@ -100,11 +99,7 @@ async function main() {
           settled = setTimeout(() => {
             waitingForOther = false
             wait = 20
-            console.log("[bot] the other copy has stopped, this one is receiving updates now")
-          }, 45_000)
-        },
-      })
-      return
+              return
     } catch (err) {
       clearTimeout(settled)
       const code = err?.error_code ?? err?.response?.error_code
